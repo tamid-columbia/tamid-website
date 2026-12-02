@@ -52,34 +52,25 @@ collections:
         label: Members
         file: src/data/members.json
         fields:
-          - { name: note, label: Note, widget: hidden }
-          - name: board
-            label: Executive Board
+          - name: groups
+            label: Groups
             widget: list
-            summary: "{{fields.role}} · {{fields.name}}"
-            hint: Drag to reorder. Board members should also stay in the roster below.
             fields:
-              - { name: name, label: Name, widget: string }
-              - { name: role, label: Role, widget: string }
-              - { name: school, label: School, widget: select, options: ["", CC, SEAS, Barnard, GS], required: false }
-              - { name: year, label: Class year, widget: string, required: false }
-              - { name: photo, label: Photo, widget: image, required: false }
-              - { name: email, label: Email, widget: string, required: false }
-              - { name: linkedin, label: LinkedIn link, widget: string, required: false }
-              - { name: funFact, label: Fun fact (shows on hover), widget: string, required: false }
-          - name: roster
-            label: All active members
-            widget: list
-            summary: "{{fields.name}} · {{fields.track}}"
-            hint: Remove anyone no longer active. The track decides whether they appear under Consulting or Finance.
-            fields:
-              - { name: name, label: Name, widget: string }
-              - { name: track, label: Track, widget: select, options: [{ label: "Not set", value: "" }, { label: Consulting, value: consulting }, { label: Finance, value: finance }], required: false }
-              - { name: school, label: School, widget: select, options: ["", CC, SEAS, Barnard, GS], required: false }
-              - { name: year, label: Class year, widget: string, required: false }
-              - { name: photo, label: Photo, widget: image, required: false }
-              - { name: linkedin, label: LinkedIn link, widget: string, required: false }
-              - { name: funFact, label: Fun fact (shows on hover), widget: string, required: false }
+              - { name: id, label: ID (lowercase, no spaces), widget: string }
+              - { name: name, label: Group name, widget: string }
+              - name: members
+                label: Members
+                widget: list
+                summary: "{{fields.name}} · {{fields.role}}"
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: role, label: Role, widget: string }
+                  - { name: school, label: School, widget: select, options: [CC, SEAS, Barnard, GS] }
+                  - { name: year, label: Class year, widget: string }
+                  - { name: photo, label: Photo, widget: image, required: false }
+                  - { name: email, label: Email (board only), widget: string, required: false }
+                  - { name: linkedin, label: LinkedIn link, widget: string, required: false }
+                  - { name: funFact, label: Fun fact (shows on hover), widget: string, required: false }
 
       - name: recruitment
         label: Recruitment timeline and FAQ
