@@ -1,0 +1,269 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroRings from '../components/HeroRings.astro';
+import RecruitmentTrack from '../components/RecruitmentTrack.astro';
+import Marquee from '../components/Marquee.astro';
+import TestimonialCarousel from '../components/TestimonialCarousel.astro';
+import settings from '../data/settings.json';
+import programs from '../data/programs.json';
+import alumni from '../data/alumni.json';
+import gallery from '../data/gallery.json';
+import testimonials from '../data/testimonials.json';
+
+const { recruitment } = settings;
+const words = settings.heroWords;
+const speakers = programs.speakers.map((name) => ({ name }));
+const half = Math.ceil(speakers.length / 2);
+const path = [
+  { n: '01', name: programs.education.name, text: programs.education.summary, href: '/programs/#education' },
+  ...programs.tracks.map((t, i) => ({ n: `0${i + 2}`, name: t.name, text: t.summary, href: `/programs/#${t.id}` })),
+  { n: '04', name: programs.fellowship.name, text: programs.fellowship.summary, href: '/programs/#fellowship' },
+];
+---
+<Base>
+  <section class="hero on-navy">
+    <HeroRings />
+    {settings.heroImage && <img class="hero-photo" src={settings.heroImage} alt="" onerror="this.remove()" />}
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Columbia University chapter</p>
+        <h1>
+          <span>Where Columbia</span>
+          <span>learns to</span>
+          <span class="rotator" style={`--n:${words.length}`} aria-label={words[0]}>
+            <span class="rot-track" aria-hidden="true">
+              {[...words, words[0]].map((w) => <em>{w}</em>)}
+            </span>
+          </span>
+        </h1>
+        <p class="hero-sub">{settings.tagline}</p>
+        <div class="btn-row">
+          {recruitment.open
+            ? <a class="btn btn-primary" href="/apply/">Apply now</a>
+            : <a class="btn btn-primary" href="/apply/">Join the interest list</a>}
+          <a class="btn btn-ghost" href="/programs/">What we do</a>
+        </div>
+      </div>
+
+      {recruitment.open && (
+        <a class="status-card" href="/apply/" data-deadline={recruitment.applicationDeadlineISO}>
+          <span class="live"><span class="dot" aria-hidden="true"></span>Applications open</span>
+          <span class="season">{recruitment.season}</span>
+          <span class="days"><b data-days>{recruitment.applicationDeadline}</b><span data-days-label></span></span>
+          <span class="go">Start your application →</span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap intro">
+      <div class="stack">
+        <p class="eyebrow">Who we are</p>
+        <h2>A national network of student professionals</h2>
+        <p class="lede">{settings.summary}</p>
+        <a class="link-arrow" href="/about/">About the chapter</a>
+      </div>
+      <dl class="stats">
+        {settings.stats.map((s) => (
+          <div><dt>{s.label}</dt><dd>{s.value}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Our programs</p>
+        <h2>Four ways to get involved</h2>
+        <p class="lede">{programs.intro}</p>
+      </div>
+      <ol class="path">
+        {path.map((p) => (
+          <li>
+            <a class="card step" href={p.href}>
+              <span class="n">{p.n}</span>
+              <h3>{p.name}</h3>
+              <p class="muted">{p.text}</p>
+              <span class="more">Learn more →</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head row-head">
+        <div class="stack">
+          <p class="eyebrow">Life at TAMID</p>
+          <h2>More than a resume line</h2>
+        </div>
+        <a class="link-arrow" href={settings.contact.instagram} target="_blank" rel="noopener">More on Instagram</a>
+      </div>
+      <div class="gallery">
+        {gallery.photos.map((p, i) => (
+          <figure class:list={['photo-frame', `g${i + 1}`]}>
+            {p.src && <img src={p.src} alt={p.caption} loading="lazy" />}
+            <figcaption>{p.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist speakers">
+    <div class="wrap section-head">
+      <p class="eyebrow">Past speakers</p>
+      <h2>We've hosted speakers from</h2>
+    </div>
+    <Marquee items={speakers.slice(0, half)} speed={50} />
+    <Marquee items={speakers.slice(half)} reverse speed={55} />
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <TestimonialCarousel id="members-say" label="From our members" heading="What it's like right now" items={testimonials.members} />
+    </div>
+  </section>
+
+  {recruitment.open && (
+    <section class="section mist">
+      <div class="wrap">
+        <div class="section-head row-head">
+          <div class="stack">
+            <p class="eyebrow">{recruitment.season} recruitment</p>
+            <h2>How to join</h2>
+          </div>
+          <a class="link-arrow" href="/join/">Timeline and FAQ</a>
+        </div>
+        <RecruitmentTrack compact />
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <TestimonialCarousel id="alumni-say" label="From our alumni" heading="Where it led them" items={testimonials.alumni} />
+      <div class="employers">
+        <p class="eyebrow">Alumni now work at</p>
+        <ul>
+          {alumni.employers.map((e) => <li>{e.logo ? <img src={e.logo} alt={e.name} /> : <span>{e.name}</span>}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section navy on-navy final">
+    <HeroRings small />
+    <div class="wrap final-inner">
+      <h2>Your seat at the table is open.</h2>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/apply/">{recruitment.open ? 'Apply now' : 'Join the interest list'}</a>
+        <a class="btn btn-ghost" href="/contact/">Ask us anything</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Turns settings.recruitment.applicationDeadlineISO into "12 days left".
+  const card = document.querySelector<HTMLElement>('.status-card');
+  const iso = card?.dataset.deadline;
+  if (card && iso) {
+    const days = Math.ceil((new Date(iso).getTime() - Date.now()) / 86400000);
+    if (!Number.isNaN(days)) {
+      card.querySelector('[data-days]')!.textContent = days > 0 ? String(days) : 'Closed';
+      card.querySelector('[data-days-label]')!.textContent = days > 0 ? (days === 1 ? ' day left' : ' days left') : '';
+    }
+  }
+</script>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: var(--navy); color: var(--on-navy); }
+  .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; mix-blend-mode: luminosity; }
+  .hero-inner {
+    position: relative;
+    padding-block: clamp(4.5rem, 11vw, 8.5rem) clamp(4rem, 9vw, 6.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  .hero-copy { display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; flex: 1 1 36rem; }
+  .hero .eyebrow { color: var(--sky); }
+  .hero h1 { display: flex; flex-direction: column; font-size: clamp(3rem, 7.5vw, 6rem); line-height: 1.04; }
+  .rotator { display: block; height: 1.12em; overflow: hidden; }
+  .rot-track { display: flex; flex-direction: column; animation: rotate-words calc(var(--n) * 2.6s) cubic-bezier(0.7, 0, 0.3, 1) infinite; }
+  .rot-track em { display: block; height: 1.12em; line-height: 1.12em; font-style: italic; color: var(--sky); }
+  @keyframes rotate-words {
+    0%, 26% { transform: translateY(0); }
+    33%, 59% { transform: translateY(-1.12em); }
+    66%, 92% { transform: translateY(-2.24em); }
+    100% { transform: translateY(-3.36em); }
+  }
+  .hero-sub { font-size: 1.25rem; color: var(--on-navy-muted); max-width: 46ch; line-height: 1.6; }
+  .status-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.5rem 1.6rem;
+    min-width: 16rem;
+    border-radius: var(--radius);
+    background: var(--navy-2);
+    border: 1px solid #2b3f6a;
+    color: var(--on-navy);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .status-card:hover { border-color: var(--sky); transform: translateY(-2px); color: var(--on-navy); }
+  .live { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sky); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #5fd39b; animation: ping 2s infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(95, 211, 155, 0.6); } 70% { box-shadow: 0 0 0 9px rgba(95, 211, 155, 0); } 100% { box-shadow: 0 0 0 0 rgba(95, 211, 155, 0); } }
+  .season { font-family: var(--font-display); font-size: 2rem; line-height: 1.15; }
+  .days { color: var(--on-navy-muted); }
+  .days b { color: var(--on-navy); font-weight: 600; }
+  .go { margin-top: 0.5rem; font-weight: 600; font-size: 0.95rem; }
+
+  .intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3.5rem; align-items: center; }
+  .stats { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .stats div { display: flex; flex-direction: column-reverse; gap: 0.4rem; padding: 1.5rem 1.25rem 1.5rem 0; border-bottom: 1px solid var(--line); }
+  .stats div:nth-child(odd) { border-right: 1px solid var(--line); }
+  .stats div:nth-child(even) { padding-left: 1.5rem; }
+  .stats dd { margin: 0; font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .stats dt { color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
+
+  .path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
+  .step { display: flex; flex-direction: column; gap: 0.75rem; height: 100%; text-decoration: none; color: var(--text); transition: border-color 0.2s, transform 0.2s; }
+  .step:hover { border-color: var(--navy); transform: translateY(-2px); color: var(--text); }
+  .n { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; color: var(--navy-ink); }
+  .step h3 { font-size: 1.35rem; }
+  .step p { font-size: 1rem; }
+  .more { margin-top: auto; padding-top: 0.5rem; font-weight: 600; font-size: 0.95rem; color: var(--navy-ink); }
+
+  .row-head { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+  .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 12.5rem; gap: 1rem; }
+  .gallery figure { margin: 0; }
+  .gallery img { position: absolute; inset: 0; }
+  .gallery figcaption { position: absolute; left: 0.85rem; bottom: 0.8rem; font-size: 0.88rem; font-weight: 500; background: var(--card); color: var(--text); border-radius: 4px; padding: 0.2rem 0.6rem; }
+  .g1 { grid-column: span 2; grid-row: span 2; }
+  @media (max-width: 760px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 9rem; } }
+
+  .speakers .section-head { margin-bottom: 2rem; }
+  .speakers :global(.marquee + .marquee) { margin-top: 0.85rem; }
+
+  .employers { margin-top: 4rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .employers ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--line); gap: 1px; }
+  .employers li { background: var(--card); min-height: 5.5rem; display: grid; place-items: center; padding: 1rem; }
+  .employers span { color: var(--muted); font-weight: 500; }
+  .employers img { max-height: 2.25rem; width: auto; filter: grayscale(1); opacity: 0.8; }
+
+  .final { position: relative; overflow: hidden; }
+  .final-inner { position: relative; display: flex; flex-direction: column; gap: 2rem; }
+  .final h2 { font-size: clamp(2.5rem, 6.5vw, 4.75rem); max-width: 14ch; }
+
+  @media (prefers-reduced-motion: reduce) { .rot-track { animation: none; } }
+</style>

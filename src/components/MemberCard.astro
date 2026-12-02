@@ -1,0 +1,79 @@
+---
+// The president's board card (navy left rule, small-caps role, serif name)
+// with a photo slot above it, LinkedIn, and a fun fact on hover.
+interface Props {
+  name: string;
+  role?: string;
+  school?: string;
+  year?: string;
+  photo?: string;
+  email?: string;
+  linkedin?: string;
+  funFact?: string;
+}
+const { name, role, school, year, photo, email, linkedin, funFact } = Astro.props;
+const initials = name.split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase();
+const meta = [school, year ? `'${String(year).slice(-2)}` : ''].filter(Boolean).join(' ');
+---
+<article class="member" tabindex={funFact ? 0 : undefined}>
+  <div class="photo-frame pic">
+    {photo
+      ? <img src={photo} alt={`Photo of ${name}`} loading="lazy" />
+      : <span class="initials" aria-hidden="true">{initials}</span>}
+    {funFact && (
+      <div class="fact">
+        <span class="fact-label">Fun fact</span>
+        <p>{funFact}</p>
+      </div>
+    )}
+  </div>
+  <div class="info">
+    {role && <p class="role">{role}</p>}
+    <h3>{name}</h3>
+    {meta && <p class="meta">{meta}</p>}
+    {email && <p class="email">{email}</p>}
+    {linkedin && <a class="li" href={linkedin} target="_blank" rel="noopener" aria-label={`${name} on LinkedIn`}>LinkedIn ↗</a>}
+  </div>
+</article>
+
+<style>
+  .member {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--navy);
+    border-radius: var(--radius);
+    overflow: hidden;
+    min-width: 0;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .member:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(19, 33, 63, 0.08); }
+  .pic { aspect-ratio: 4 / 4; border-radius: 0; display: grid; place-items: center; }
+  .pic img { position: absolute; inset: 0; }
+  .initials { font-family: var(--font-display); font-size: 3rem; color: var(--navy-ink); opacity: 0.45; }
+  .fact {
+    position: absolute;
+    inset: 0;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    color: var(--on-navy);
+    background: linear-gradient(180deg, rgba(19, 33, 63, 0.05), rgba(19, 33, 63, 0.92));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .member:hover .fact, .member:focus-visible .fact { opacity: 1; }
+  .fact-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sky); }
+  .fact p { font-size: 0.95rem; line-height: 1.45; }
+  @media (hover: none) { .fact { opacity: 1; background: linear-gradient(180deg, transparent 45%, rgba(19, 33, 63, 0.92)); } }
+  .info { padding: 1.25rem 1.35rem 1.4rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .role { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--navy-ink); }
+  h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.01em; }
+  .meta { color: var(--muted); font-size: 0.95rem; }
+  .email { font-size: 0.9rem; color: var(--muted); overflow-wrap: anywhere; user-select: all; }
+  .li { margin-top: 0.3rem; font-size: 0.92rem; font-weight: 600; color: var(--navy-ink); text-decoration: none; align-self: flex-start; }
+  .li:hover { text-decoration: underline; }
+</style>

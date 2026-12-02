@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import RecruitmentTrack from '../components/RecruitmentTrack.astro';
+import HeroRings from '../components/HeroRings.astro';
+import settings from '../data/settings.json';
+import recruitment from '../data/recruitment.json';
+
+const r = settings.recruitment;
+---
+<Base title="Join" description="How to apply to TAMID at Columbia.">
+  <section class="page-title on-navy">
+    <HeroRings small />
+    <div class="wrap stack" style="position:relative">
+      <p class="eyebrow">{r.open ? `${r.season} recruitment` : 'Recruitment'}</p>
+      <h1>{r.open ? 'Join TAMID at Columbia' : 'Recruitment is closed for now'}</h1>
+      {r.open ? (
+        <p class="lede">Applications are open to undergraduates in every school and major. Deadline: <strong>{r.applicationDeadline}</strong>.</p>
+      ) : (
+        <p class="lede">We recruit new members each semester. Join the interest list and we'll email you when the next round opens.</p>
+      )}
+      <div class="btn-row">
+        {r.open
+          ? <a class="btn btn-primary" href="/apply/">Start your application</a>
+          : <a class="btn btn-primary" href="/apply/">Join the interest list</a>}
+        <a class="btn btn-ghost" href="/contact/">Ask a question</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Timeline</p>
+        <h2>What happens when</h2>
+      </div>
+      <RecruitmentTrack />
+    </div>
+  </section>
+
+  <section class="section mist" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq">
+        {recruitment.faq.map((f) => (
+          <details>
+            <summary>{f.question}</summary>
+            <p class="muted">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .faq { display: flex; flex-direction: column; max-width: 48rem; }
+  details { border-top: 1px solid var(--line-mist); padding-block: 1.1rem; }
+  details:last-child { border-bottom: 1px solid var(--line-mist); }
+  summary { cursor: pointer; font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; line-height: 1.3; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--navy-ink); font-family: var(--font-body); font-size: 1.4rem; line-height: 1.2; }
+  details[open] summary::after { content: '–'; }
+  details p { margin-top: 0.75rem; }
+</style>

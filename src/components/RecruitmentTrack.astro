@@ -1,0 +1,28 @@
+---
+// The recruitment timeline: stages on a rule, in the order they happen.
+import recruitment from '../data/recruitment.json';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<ol class:list={['track', { compact }]}>
+  {recruitment.steps.map((s, i) => (
+    <li>
+      <span class="num">{String(i + 1).padStart(2, '0')}</span>
+      <span class="rule" aria-hidden="true"></span>
+      <span class="date">{s.date}</span>
+      <h3>{s.title}</h3>
+      {!compact && <p class="muted">{s.description}</p>}
+    </li>
+  ))}
+</ol>
+
+<style>
+  .track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 2rem 1.5rem; }
+  .track li { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+  .num { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--navy-ink); }
+  .rule { display: block; height: 1px; background: currentColor; opacity: 0.25; margin-block: 0.3rem 0.5rem; position: relative; }
+  .rule::before { content: ''; position: absolute; left: 0; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--navy); }
+  .date { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--navy-ink); }
+  .track h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; }
+  .track p { font-size: 0.98rem; }
+</style>

@@ -1,0 +1,305 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroRings from '../components/HeroRings.astro';
+import settings from '../data/settings.json';
+import app from '../data/application.json';
+import recruitment from '../data/recruitment.json';
+
+const r = settings.recruitment;
+const steps = ['About you', 'Short answers', 'Resume'];
+---
+<Base title="Apply" description="Apply to TAMID at Columbia.">
+  <section class="page-title apply-top">
+    <HeroRings small />
+    <div class="wrap stack" style="position:relative">
+      <p class="eyebrow">{r.open ? `${r.season} application` : 'Interest list'}</p>
+      <h1>{r.open ? 'Apply to TAMID' : 'Get notified when we recruit'}</h1>
+      <p class="lede">{r.open ? `${app.intro} Deadline: ${r.applicationDeadline}.` : 'Applications are closed right now. Leave your details and we will email you when the next round opens.'}</p>
+    </div>
+  </section>
+
+  <section class="section apply-body">
+    <div class="wrap layout">
+      {r.open ? (
+        <form id="apply-form" class="form" data-endpoint={r.applicationEndpoint} data-type="application" novalidate>
+          <ol class="steps" aria-label="Application steps">
+            {steps.map((s, i) => (
+              <li data-step-dot={i} class:list={{ active: i === 0 }}><span>{i + 1}</span>{s}</li>
+            ))}
+          </ol>
+
+          <fieldset data-step="0">
+            <legend>About you</legend>
+            <div class="row2">
+              <div class="field"><label for="a-name">Full name</label><input id="a-name" name="name" autocomplete="name" required /></div>
+              <div class="field"><label for="a-email">Columbia email</label><input id="a-email" name="email" type="email" autocomplete="email" required placeholder="uni@columbia.edu" /></div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="a-school">School</label>
+                <select id="a-school" name="school" required>
+                  <option value="">Choose one</option>
+                  {app.schools.map((s) => <option>{s}</option>)}
+                </select>
+              </div>
+              <div class="field">
+                <label for="a-year">Class year</label>
+                <select id="a-year" name="year" required>
+                  <option value="">Choose one</option>
+                  {app.years.map((y) => <option>{y}</option>)}
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="a-major">Major (or intended major)</label><input id="a-major" name="major" required /></div>
+            <div class="field">
+              <span class="label">Which track are you applying to?</span>
+              <div class="choices" role="radiogroup">
+                {app.tracks.map((t, i) => (
+                  <label class="choice"><input type="radio" name="track" value={t} required={i === 0} /><span>{t}</span></label>
+                ))}
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="a-linkedin">LinkedIn <span class="opt">optional</span></label><input id="a-linkedin" name="linkedin" type="url" placeholder="https://linkedin.com/in/…" /></div>
+              <div class="field">
+                <label for="a-heard">How did you hear about us?</label>
+                <select id="a-heard" name="heardFrom">
+                  <option value="">Choose one</option>
+                  {app.heardFrom.map((h) => <option>{h}</option>)}
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset data-step="1">
+            <legend>Short answers</legend>
+            {app.questions.map((q) => (
+              <div class="field">
+                <label for={`q-${q.id}`}>{q.label}</label>
+                <span class="hint">{q.hint}</span>
+                <textarea id={`q-${q.id}`} name={`answer:${q.id}`} rows="6" required data-max-words={q.maxWords}></textarea>
+                <span class="words" data-words-for={`q-${q.id}`}>0 / {q.maxWords} words</span>
+              </div>
+            ))}
+          </fieldset>
+
+          <fieldset data-step="2">
+            <legend>Resume</legend>
+            <label class="drop" for="a-resume">
+              <input id="a-resume" name="resume" type="file" accept="application/pdf" required />
+              <span class="drop-title">Upload your resume</span>
+              <span class="drop-sub" data-file-label>PDF, up to 5 MB</span>
+            </label>
+            <label class="check"><input type="checkbox" name="confirm" required /> <span>Everything in this application is accurate and my own work.</span></label>
+          </fieldset>
+
+          <p class="error" role="alert" data-error></p>
+          <div class="nav">
+            <button type="button" class="btn btn-ghost" data-back hidden>Back</button>
+            <button type="button" class="btn btn-primary" data-next>Continue</button>
+            <button type="submit" class="btn btn-primary" data-submit hidden>Submit application</button>
+          </div>
+        </form>
+      ) : (
+        <form id="interest-form" class="form" data-endpoint={r.applicationEndpoint} data-type="interest" novalidate>
+          <div class="row2">
+            <div class="field"><label for="i-name">Full name</label><input id="i-name" name="name" autocomplete="name" required /></div>
+            <div class="field"><label for="i-email">Email</label><input id="i-email" name="email" type="email" autocomplete="email" required /></div>
+          </div>
+          <div class="field">
+            <label for="i-year">Class year</label>
+            <select id="i-year" name="year" required>
+              <option value="">Choose one</option>
+              {app.years.map((y) => <option>{y}</option>)}
+            </select>
+          </div>
+          <p class="error" role="alert" data-error></p>
+          <div class="nav"><button type="submit" class="btn btn-primary" data-submit>Notify me</button></div>
+        </form>
+      )}
+
+      <div class="done card" hidden data-done>
+        <p class="eyebrow">Submitted</p>
+        <h2>{r.open ? 'Application received' : "You're on the list"}</h2>
+        <p class="muted">{r.open ? 'Thanks for applying. You will get a confirmation email, and we will reach out about next steps.' : 'We will email you as soon as applications open.'}</p>
+        <p class="preview-note" hidden data-preview-note>Preview only: this form is not connected yet, so nothing was sent.</p>
+        <a class="btn btn-ghost" href="/join/">See the timeline</a>
+      </div>
+
+      {r.open && (
+        <aside class="side">
+          <h3>What happens next</h3>
+          <ol class="mini-track">
+            {recruitment.steps.slice(2).map((s) => <li><b>{s.title}</b><span>{s.date}</span></li>)}
+          </ol>
+          <p class="muted">Questions? <a href="/contact/">Contact us</a>.</p>
+        </aside>
+      )}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#apply-form, #interest-form');
+  if (form) {
+    const steps = Array.from(form.querySelectorAll<HTMLFieldSetElement>('[data-step]'));
+    const dots = Array.from(form.querySelectorAll<HTMLElement>('[data-step-dot]'));
+    const back = form.querySelector<HTMLButtonElement>('[data-back]');
+    const next = form.querySelector<HTMLButtonElement>('[data-next]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const error = form.querySelector<HTMLElement>('[data-error]')!;
+    const done = document.querySelector<HTMLElement>('[data-done]')!;
+    let step = 0;
+
+    const countWords = (t: string) => (t.trim().match(/\S+/g) || []).length;
+
+    // Live word counts on the short answers.
+    form.querySelectorAll<HTMLTextAreaElement>('textarea[data-max-words]').forEach((ta) => {
+      const out = form.querySelector<HTMLElement>(`[data-words-for="${ta.id}"]`)!;
+      const max = Number(ta.dataset.maxWords);
+      const upd = () => {
+        const n = countWords(ta.value);
+        out.textContent = `${n} / ${max} words`;
+        out.classList.toggle('over', n > max);
+        ta.setCustomValidity(n > max ? `Please keep this under ${max} words.` : '');
+      };
+      ta.addEventListener('input', upd);
+    });
+
+    const file = form.querySelector<HTMLInputElement>('input[type=file]');
+    file?.addEventListener('change', () => {
+      const f = file.files?.[0];
+      const label = form.querySelector<HTMLElement>('[data-file-label]')!;
+      if (!f) { label.textContent = 'PDF, up to 5 MB'; return; }
+      const tooBig = f.size > 5 * 1024 * 1024;
+      file.setCustomValidity(tooBig ? 'Your resume must be 5 MB or smaller.' : '');
+      label.textContent = tooBig ? `${f.name} is over 5 MB. Choose a smaller PDF.` : `${f.name} · ${(f.size / 1024 / 1024).toFixed(1)} MB`;
+    });
+
+    const show = (i: number) => {
+      step = i;
+      steps.forEach((s, n) => (s.hidden = n !== i));
+      dots.forEach((d, n) => { d.classList.toggle('active', n === i); d.classList.toggle('complete', n < i); });
+      if (back) back.hidden = i === 0;
+      if (next) next.hidden = i === steps.length - 1;
+      submit.hidden = steps.length > 0 && i !== steps.length - 1;
+      error.textContent = '';
+    };
+
+    const valid = (scope: Element) => {
+      const fields = Array.from(scope.querySelectorAll<HTMLInputElement>('input, select, textarea'));
+      const bad = fields.find((f) => !f.checkValidity());
+      if (bad) { bad.reportValidity(); return false; }
+      return true;
+    };
+
+    if (steps.length) show(0);
+    next?.addEventListener('click', () => { if (valid(steps[step])) { show(step + 1); form.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    back?.addEventListener('click', () => show(step - 1));
+
+    const toBase64 = (f: File) => new Promise<string>((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(String(r.result).split(',')[1]);
+      r.onerror = rej;
+      r.readAsDataURL(f);
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!valid(form)) return;
+      const fd = new FormData(form);
+      const payload: Record<string, unknown> = { type: form.dataset.type, submittedAt: new Date().toISOString(), answers: {} };
+      for (const [k, v] of fd.entries()) {
+        if (v instanceof File) continue;
+        if (k.startsWith('answer:')) (payload.answers as Record<string, string>)[k.slice(7)] = String(v);
+        else payload[k] = String(v);
+      }
+      const f = file?.files?.[0];
+      if (f) payload.resume = { name: f.name, mimeType: f.type || 'application/pdf', data: await toBase64(f) };
+
+      const endpoint = form.dataset.endpoint || '';
+      submit.disabled = true;
+      submit.textContent = 'Submitting…';
+      try {
+        if (endpoint.includes('REPLACE-ME')) {
+          document.querySelector<HTMLElement>('[data-preview-note]')!.hidden = false;
+        } else {
+          // text/plain keeps this a simple request that Google Apps Script accepts.
+          const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+          const out = await res.json().catch(() => ({ ok: res.ok }));
+          if (!out.ok) throw new Error(out.error || 'failed');
+        }
+        form.hidden = true;
+        done.hidden = false;
+        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch {
+        error.textContent = 'Your application did not go through. Check your connection and try again. If it keeps failing, email us.';
+        submit.disabled = false;
+        submit.textContent = form.dataset.type === 'interest' ? 'Notify me' : 'Submit application';
+      }
+    });
+  }
+</script>
+
+<style>
+  .apply-top { padding-bottom: 2rem; }
+  .apply-body { padding-top: 2.5rem; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 3rem; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  .form { display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .steps li { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--muted); }
+  .steps li span { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--line); font-size: 0.9rem; }
+  .steps li.active { color: var(--text); }
+  .steps li.active span { border-color: var(--navy); background: var(--navy); color: var(--on-navy); }
+  .steps li.complete span { border-color: var(--navy); color: var(--navy); }
+
+  fieldset { margin: 0; padding: 2rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; gap: 1.4rem; min-width: 0; }
+  legend { float: left; width: 100%; padding: 0; margin-bottom: 0.25rem; font-family: var(--font-display); font-weight: 400; font-size: 1.8rem; letter-spacing: -0.01em; }
+  legend + * { clear: both; }
+  .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.4rem; }
+  .field { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+  label, .label { font-weight: 600; }
+  .opt, .hint { font-weight: 500; color: var(--muted); font-size: 0.92rem; }
+  .opt { margin-left: 0.35rem; }
+  input:not([type=radio]):not([type=checkbox]):not([type=file]), select, textarea {
+    font: inherit;
+    color: var(--text);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.8rem 0.95rem;
+    width: 100%;
+  }
+  textarea { resize: vertical; min-height: 9rem; line-height: 1.55; }
+  input:focus, select:focus, textarea:focus { border-color: var(--navy); outline: none; background: var(--card); }
+  .words { align-self: flex-end; font-size: 0.88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .words.over { color: #b3261e; }
+  .choices { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice span { display: inline-block; padding: 0.65rem 1.2rem; border-radius: 999px; border: 2px solid var(--line); cursor: pointer; font-weight: 600; transition: all 0.15s; }
+  .choice input:checked + span { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
+  .choice input:focus-visible + span { outline: 2px solid var(--navy); outline-offset: 3px; }
+  .drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 2.5rem 1rem; border: 2px dashed var(--line); border-radius: var(--radius); cursor: pointer; text-align: center; transition: border-color 0.2s; }
+  .drop:hover { border-color: var(--navy); }
+  .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .drop-title { font-family: var(--font-display); font-size: 1.4rem; }
+  .drop-sub { color: var(--muted); overflow-wrap: anywhere; }
+  .check { display: flex; gap: 0.75rem; align-items: flex-start; font-weight: 500; }
+  .check input { margin-top: 0.35rem; width: 1.1rem; height: 1.1rem; accent-color: var(--navy); }
+  .nav { display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap; }
+  .nav .btn { cursor: pointer; }
+  .nav .btn:disabled { opacity: 0.6; cursor: progress; }
+  .error { color: #b3261e; font-weight: 600; min-height: 1.4em; margin-bottom: -1rem; }
+
+  .done { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+  .preview-note { color: var(--navy-ink); font-weight: 600; }
+
+  .side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 6rem); display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .side h3 { font-size: 1.1rem; }
+  .mini-track { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .mini-track li { display: flex; flex-direction: column; padding-left: 1rem; border-left: 2px solid var(--navy); }
+  .mini-track span { color: var(--muted); font-size: 0.92rem; }
+  @media (max-width: 900px) { .side { position: static; } }
+</style>

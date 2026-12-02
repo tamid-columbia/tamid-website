@@ -1,0 +1,87 @@
+---
+import settings from '../data/settings.json';
+
+interface Props { overlay?: boolean }
+const links = [
+  { href: '/', label: 'Home', exact: true },
+  { href: '/about/', label: 'About' },
+  { href: '/programs/', label: 'Programs' },
+  { href: '/members/', label: 'Members' },
+  { href: '/join/', label: 'Join' },
+  { href: '/contact/', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+const isCurrent = (l: { href: string; exact?: boolean }) => (l.exact ? path === '/' : path.startsWith(l.href));
+const { recruitment } = settings;
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${settings.chapterName} home`}>
+      <!-- Swap for the real logo once it arrives:
+           <img src="/images/logo.svg" alt="TAMID at Columbia" height="32" /> -->
+      <span class="brand-mark">TAMID</span>
+      <span class="brand-sub">at Columbia</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={isCurrent(l) ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    {recruitment.open && <a class="apply" href="/apply/">Apply</a>}
+  </div>
+</header>
+
+<style>
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--navy);
+  }
+  .site-header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 9;
+    background: var(--navy);
+    color: var(--on-navy);
+    border-bottom: 1px solid var(--navy-2);
+  }
+  .bar { display: flex; align-items: center; gap: 2.25rem; padding-block: 1.15rem; flex-wrap: wrap; }
+  .brand { display: flex; align-items: baseline; gap: 0.7rem; text-decoration: none; color: var(--on-navy); }
+  .brand-mark { font-family: var(--font-body); font-weight: 500; font-size: 1.3rem; letter-spacing: 0.14em; }
+  .brand-sub { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: var(--sky); }
+  nav { margin-left: auto; min-width: 0; }
+  nav ul { list-style: none; display: flex; gap: 2rem; margin: 0; padding: 0; }
+  nav a {
+    color: var(--on-navy-muted);
+    text-decoration: none;
+    font-weight: 500;
+    padding-block: 0.4rem;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover { color: var(--on-navy); }
+  nav a[aria-current='page'] { color: var(--on-navy); border-bottom-color: var(--sky); }
+  .apply {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--navy);
+    background: var(--sky);
+    text-decoration: none;
+    padding: 0.55rem 1.15rem;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+  }
+  .apply:hover { background: var(--on-navy); color: var(--navy); }
+
+  @media (max-width: 860px) {
+    .bar { gap: 0.75rem 1rem; }
+    .apply { margin-left: auto; }
+    nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; }
+    nav ul { gap: 1.4rem; }
+  }
+</style>

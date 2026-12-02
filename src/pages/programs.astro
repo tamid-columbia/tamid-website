@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroRings from '../components/HeroRings.astro';
+import Marquee from '../components/Marquee.astro';
+import programs from '../data/programs.json';
+---
+<Base title="Programs" description="Education, Consulting, Finance and Fellowship at TAMID at Columbia.">
+  <section class="page-title">
+    <HeroRings small />
+    <div class="wrap stack" style="position:relative">
+      <p class="eyebrow">Programs</p>
+      <h1>Learn it, then do it for real</h1>
+      <p class="lede">{programs.intro}</p>
+      <nav class="jump on-navy" aria-label="Programs">
+        <a class="btn btn-ghost" href="#education">Education</a>
+        {programs.tracks.map((t) => <a class="btn btn-ghost" href={`#${t.id}`}>{t.name}</a>)}
+        <a class="btn btn-ghost" href="#fellowship">Fellowship</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="wrap feature">
+      <div class="stack">
+        <p class="eyebrow">01 · Where everyone starts</p>
+        <h2>{programs.education.name}</h2>
+        <p class="lede">{programs.education.summary}</p>
+      </div>
+      <div class="photo-frame feature-photo"></div>
+    </div>
+  </section>
+
+  {programs.tracks.map((t, i) => (
+    <section class:list={['section', { mist: i % 2 === 0 }]} id={t.id}>
+      <div class="wrap stack-lg">
+        <div class="feature">
+          <div class="stack">
+            <p class="eyebrow">{`0${i + 2}`} · Track</p>
+            <h2>{t.name}</h2>
+            <p class="lede">{t.summary}</p>
+          </div>
+          <div class="photo-frame feature-photo">
+            {t.photo && <img src={t.photo} alt={`${t.name} members at work`} loading="lazy" />}
+          </div>
+        </div>
+        <div class="cols">
+          <div class="card">
+            <h3>What you'll learn</h3>
+            <ol class="syllabus">
+              {t.education.map((e) => <li><span class="wk">{e.week}</span><span>{e.topic}</span></li>)}
+            </ol>
+          </div>
+          <div class="card">
+            <h3>What you'll deliver</h3>
+            <ul class="deliverables">{t.deliverables.map((d) => <li>{d}</li>)}</ul>
+          </div>
+        </div>
+        <div class="stack">
+          <p class="eyebrow">{t.id === 'finance' ? 'Pitches and competitions' : 'Clients'}</p>
+          <div class="grid">
+            {t.projects.map((p) => (
+              <article class="card project"><h3>{p.client}</h3><p class="muted">{p.description}</p></article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section" id="fellowship">
+    <div class="wrap feature">
+      <div class="stack">
+        <p class="eyebrow">04 · Summer</p>
+        <h2>{programs.fellowship.name}</h2>
+        <p class="lede">{programs.fellowship.summary}</p>
+      </div>
+      <div class="photo-frame feature-photo"></div>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="wrap section-head">
+      <p class="eyebrow">Speakers</p>
+      <h2>Open to both tracks</h2>
+      <p class="lede">{programs.speakerNote}</p>
+    </div>
+    <Marquee items={programs.speakers.map((name) => ({ name }))} />
+  </section>
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+  .jump .btn { padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+  .feature { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 3rem; align-items: center; }
+  .feature-photo { aspect-ratio: 4 / 3; }
+  .feature-photo img { position: absolute; inset: 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; }
+  .cols .card { display: flex; flex-direction: column; gap: 1.1rem; }
+  .syllabus { list-style: none; margin: 0; padding: 0; }
+  .syllabus li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding-block: 0.65rem; border-top: 1px solid var(--line); }
+  .wk { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--navy-ink); padding-top: 0.25rem; }
+  .deliverables { margin: 0; padding: 0; list-style: none; }
+  .deliverables li { padding-block: 0.65rem; border-top: 1px solid var(--line); font-family: var(--font-display); font-size: 1.25rem; }
+  .project { display: flex; flex-direction: column; gap: 0.5rem; }
+</style>

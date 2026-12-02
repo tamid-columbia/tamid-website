@@ -1,0 +1,47 @@
+{
+  "steps": [
+    {
+      "title": "Info session",
+      "date": "Date TBD",
+      "description": "Meet the board, hear what consulting and finance members work on, and ask anything."
+    },
+    {
+      "title": "Coffee chats",
+      "date": "Date TBD",
+      "description": "Sign up for a short one-on-one with a current member. No prep needed."
+    },
+    {
+      "title": "Application due",
+      "date": "Date TBD",
+      "description": "Submit the online application. It takes about 30 minutes."
+    },
+    {
+      "title": "Interviews",
+      "date": "Date TBD",
+      "description": "Selected applicants are invited to a behavioral and case-style interview."
+    },
+    {
+      "title": "Decisions",
+      "date": "Date TBD",
+      "description": "Offers go out by email, followed by new-member onboarding."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need finance or consulting experience?",
+      "answer": "No. The education program is built to teach you the skills from the ground up."
+    },
+    {
+      "question": "Which schools and majors can apply?",
+      "answer": "Undergraduates from every Columbia school and major are welcome."
+    },
+    {
+      "question": "Do I need a connection to Israel?",
+      "answer": "No. Members come from many backgrounds. Our clients happen to be Israeli startups; the work is business consulting and investing."
+    },
+    {
+      "question": "How much time does it take?",
+      "answer": "Placeholder: the board will confirm the weekly time commitment."
+    }
+  ]
+}

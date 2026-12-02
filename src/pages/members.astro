@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroRings from '../components/HeroRings.astro';
+import MemberCard from '../components/MemberCard.astro';
+import data from '../data/members.json';
+
+const consulting = data.roster.filter((m) => m.track === 'consulting');
+const finance = data.roster.filter((m) => m.track === 'finance');
+const roster = [...data.roster].sort((a, b) => a.name.split(' ').slice(-1)[0].localeCompare(b.name.split(' ').slice(-1)[0]));
+const tabs = [
+  { id: 'board', name: 'E-Board', count: data.board.length },
+  { id: 'consulting', name: 'Consulting', count: consulting.length },
+  { id: 'finance', name: 'Finance', count: finance.length },
+  { id: 'all', name: 'All members', count: data.roster.length },
+];
+---
+<Base title="Members" description="The executive board and active members of TAMID at Columbia.">
+  <section class="page-title">
+    <HeroRings small />
+    <div class="wrap top" style="position:relative">
+      <div class="stack">
+        <p class="eyebrow">Chapter roster</p>
+        <h1>Meet the chapter</h1>
+        <p class="lede">Current, active members only. The roster is updated every semester.</p>
+      </div>
+      <p class="big-count"><span>{data.roster.length}</span>Active members</p>
+    </div>
+  </section>
+
+  <div class="tabbar">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Member groups">
+        {tabs.map((t, i) => (
+          <button class="tab" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-group={t.id}>
+            {t.name}<span class="count">{t.count}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <section class="section roster-section">
+    <div class="wrap">
+      <div class="panel" role="tabpanel" id="panel-board" aria-labelledby="tab-board">
+        <div class="section-head"><p class="eyebrow">Leadership</p><h2>Executive Board</h2></div>
+        <div class="cards">{data.board.map((m) => <MemberCard {...m} />)}</div>
+      </div>
+
+      {[{ id: 'consulting', name: 'Consulting', list: consulting }, { id: 'finance', name: 'Finance', list: finance }].map((g) => (
+        <div class="panel" role="tabpanel" id={`panel-${g.id}`} aria-labelledby={`tab-${g.id}`} hidden>
+          <div class="section-head"><p class="eyebrow">Track</p><h2>{g.name}</h2></div>
+          {g.list.length ? (
+            <div class="cards">{g.list.map((m) => <MemberCard {...m} />)}</div>
+          ) : (
+            <div class="card empty">
+              <h3>{g.name} roster coming soon</h3>
+              <p class="muted">Every member is listed under All members in the meantime.</p>
+              <button class="btn btn-ghost" type="button" data-show="all">See all members</button>
+            </div>
+          )}
+        </div>
+      ))}
+
+      <div class="panel" role="tabpanel" id="panel-all" aria-labelledby="tab-all" hidden>
+        <div class="section-head"><p class="eyebrow">Chapter roster</p><h2>Active members</h2></div>
+        <ul class="names">
+          {roster.map((m) => (
+            <li>
+              {m.linkedin ? <a href={m.linkedin} target="_blank" rel="noopener">{m.name}</a> : <span>{m.name}</span>}
+              {m.track && <em>{m.track === 'finance' ? 'Finance' : 'Consulting'}</em>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // One group at a time; #board, #consulting, #finance or #all opens that tab.
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('.panel'));
+  function show(id: string, focus = false) {
+    const tab = tabs.find((t) => t.dataset.group === id) ?? tabs[0];
+    tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    panels.forEach((p) => { p.hidden = p.id !== `panel-${tab.dataset.group}`; });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(t.dataset.group!); history.replaceState(null, '', `#${t.dataset.group}`); });
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      show(next.dataset.group!, true);
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-show]').forEach((b) => b.addEventListener('click', () => { show(b.dataset.show!); history.replaceState(null, '', `#${b.dataset.show}`); }));
+  const fromHash = () => { const id = location.hash.slice(1); if (id) show(id); };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+</script>
+
+<style>
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+  .big-count { display: flex; flex-direction: column; align-items: flex-end; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--on-navy-muted); }
+  .big-count span { font-family: var(--font-display); font-size: clamp(4rem, 9vw, 6rem); line-height: 1; letter-spacing: -0.02em; text-transform: none; color: var(--on-navy); }
+  .tabbar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 4.1rem); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) { .tabbar { position: static; } }
+  .tabs { display: flex; gap: 0.25rem; overflow-x: auto; }
+  .tab {
+    font: inherit;
+    font-weight: 500;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 1.1rem 1.1rem 1rem;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected='true'] { color: var(--navy); border-bottom-color: var(--navy); font-weight: 600; }
+  .count { font-size: 0.78rem; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--mist); color: var(--navy-ink); font-variant-numeric: tabular-nums; }
+  .roster-section { padding-top: 3.5rem; min-height: 36rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
+  .empty { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; max-width: 36rem; }
+  .names { list-style: none; margin: 0; padding: 0; columns: 3 15rem; column-gap: 3.5rem; border-top: 1px solid var(--line); }
+  .names li { break-inside: avoid; display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
+  .names a { color: var(--text); text-decoration: none; }
+  .names a:hover { color: var(--navy-ink); text-decoration: underline; }
+  .names em { font-style: normal; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy-ink); align-self: center; }
+</style>

@@ -1,0 +1,197 @@
+# Point-and-click editor for the site's content (Decap CMS).
+# Every save becomes a commit on main, and the host redeploys automatically.
+# Setup steps are in README.md under "Editing without code".
+backend:
+  name: github
+  repo: OWNER/REPO # TODO: e.g. tamid-columbia/website
+  branch: main
+  base_url: https://REPLACE-ME-OAUTH-PROXY # TODO: see README
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: content
+    label: Site content
+    files:
+      - name: settings
+        label: General settings and recruitment switch
+        file: src/data/settings.json
+        fields:
+          - { name: chapterName, label: Chapter name, widget: string }
+          - { name: tagline, label: Home page subheading, widget: string }
+          - { name: heroWords, label: Rotating headline words (keep 3), widget: list }
+          - { name: heroImage, label: Home page background photo, widget: image, required: false }
+          - { name: summary, label: Chapter description, widget: text }
+          - name: recruitment
+            label: Recruitment
+            widget: object
+            fields:
+              - { name: open, label: Recruitment is open (shows Apply buttons), widget: boolean }
+              - { name: season, label: Season, widget: string, hint: "e.g. Spring 2027" }
+              - { name: applicationEndpoint, label: Application receiver URL (Apps Script web app), widget: string }
+              - { name: applicationDeadline, label: Deadline (text), widget: string }
+              - { name: applicationDeadlineISO, label: Deadline for the countdown, widget: datetime, required: false }
+              - { name: interestFormUrl, label: Interest form link (used when closed), widget: string }
+          - name: stats
+            label: Stats
+            widget: list
+            fields:
+              - { name: value, label: Number, widget: string }
+              - { name: label, label: Label, widget: string }
+          - name: contact
+            label: Contact
+            widget: object
+            fields:
+              - { name: email, label: Chapter email, widget: string }
+              - { name: instagram, label: Instagram link, widget: string }
+              - { name: linkedin, label: LinkedIn link, widget: string }
+              - { name: contactFormEndpoint, label: Contact form endpoint (Formspree), widget: string }
+
+      - name: members
+        label: Members
+        file: src/data/members.json
+        fields:
+          - { name: note, label: Note, widget: hidden }
+          - name: board
+            label: Executive Board
+            widget: list
+            summary: "{{fields.role}} · {{fields.name}}"
+            hint: Drag to reorder. Board members should also stay in the roster below.
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: school, label: School, widget: select, options: ["", CC, SEAS, Barnard, GS], required: false }
+              - { name: year, label: Class year, widget: string, required: false }
+              - { name: photo, label: Photo, widget: image, required: false }
+              - { name: email, label: Email, widget: string, required: false }
+              - { name: linkedin, label: LinkedIn link, widget: string, required: false }
+              - { name: funFact, label: Fun fact (shows on hover), widget: string, required: false }
+          - name: roster
+            label: All active members
+            widget: list
+            summary: "{{fields.name}} · {{fields.track}}"
+            hint: Remove anyone no longer active. The track decides whether they appear under Consulting or Finance.
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: track, label: Track, widget: select, options: [{ label: "Not set", value: "" }, { label: Consulting, value: consulting }, { label: Finance, value: finance }], required: false }
+              - { name: school, label: School, widget: select, options: ["", CC, SEAS, Barnard, GS], required: false }
+              - { name: year, label: Class year, widget: string, required: false }
+              - { name: photo, label: Photo, widget: image, required: false }
+              - { name: linkedin, label: LinkedIn link, widget: string, required: false }
+              - { name: funFact, label: Fun fact (shows on hover), widget: string, required: false }
+
+      - name: recruitment
+        label: Recruitment timeline and FAQ
+        file: src/data/recruitment.json
+        fields:
+          - name: steps
+            label: Timeline steps
+            widget: list
+            fields:
+              - { name: title, label: Step, widget: string }
+              - { name: date, label: Date, widget: string }
+              - { name: description, label: Description, widget: text }
+          - name: faq
+            label: FAQ
+            widget: list
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Answer, widget: text }
+
+      - name: programs
+        label: Programs
+        file: src/data/programs.json
+        fields:
+          - { name: speakerNote, label: Speakers sentence, widget: string }
+          - name: tracks
+            label: Tracks
+            widget: list
+            fields:
+              - { name: id, label: ID, widget: string }
+              - { name: name, label: Name, widget: string }
+              - { name: summary, label: Summary, widget: text }
+              - { name: photo, label: Track photo, widget: image, required: false }
+              - name: education
+                label: Education timeline
+                widget: list
+                fields:
+                  - { name: week, label: Week, widget: string }
+                  - { name: topic, label: Topic, widget: string }
+              - { name: deliverables, label: Deliverables, widget: list }
+              - name: projects
+                label: Clients and projects
+                widget: list
+                fields:
+                  - { name: client, label: Client or project, widget: string }
+                  - { name: description, label: Description, widget: text }
+                  - { name: logo, label: Logo, widget: image, required: false }
+
+      - name: alumni
+        label: Alumni and testimonials
+        file: src/data/alumni.json
+        fields:
+          - name: employers
+            label: Alumni employers
+            widget: list
+            fields:
+              - { name: name, label: Company, widget: string }
+              - { name: logo, label: Logo, widget: image, required: false }
+
+      - name: events
+        label: Events
+        file: src/data/events.json
+        fields:
+          - name: events
+            label: Events
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: date, label: Date, widget: string }
+              - { name: description, label: Description, widget: text }
+
+      - name: gallery
+        label: Home page photos
+        file: src/data/gallery.json
+        fields:
+          - name: photos
+            label: Photos (first one is the big one)
+            widget: list
+            fields:
+              - { name: src, label: Photo, widget: image }
+              - { name: caption, label: Caption, widget: string }
+
+      - name: testimonials
+        label: Testimonials
+        file: src/data/testimonials.json
+        fields:
+          - name: members
+            label: Member quotes
+            widget: list
+            fields: &quote
+              - { name: quote, label: Quote, widget: text }
+              - { name: name, label: Name, widget: string }
+              - { name: detail, label: Detail, widget: string, hint: "e.g. Consulting · SEAS '28" }
+              - { name: photo, label: Photo, widget: image, required: false }
+          - name: alumni
+            label: Alumni quotes
+            widget: list
+            fields: *quote
+
+      - name: application
+        label: Application questions
+        file: src/data/application.json
+        fields:
+          - { name: intro, label: Intro sentence, widget: text }
+          - { name: schools, label: Schools, widget: list }
+          - { name: years, label: Class years, widget: list }
+          - { name: tracks, label: Tracks, widget: list }
+          - name: questions
+            label: Short-answer questions
+            widget: list
+            fields:
+              - { name: id, label: ID (short, lowercase; do not change mid-recruitment), widget: string }
+              - { name: label, label: Question, widget: string }
+              - { name: hint, label: Hint, widget: string }
+              - { name: maxWords, label: Word limit, widget: number }
+          - { name: heardFrom, label: How did you hear options, widget: list }

@@ -1,0 +1,54 @@
+{
+  "alumni": [
+    {
+      "quote": "Placeholder: an alum describes what TAMID gave them, in one or two sentences.",
+      "name": "Alum Name",
+      "detail": "CC '22 · Now at Company",
+      "photo": ""
+    },
+    {
+      "quote": "Placeholder: an alum describes what TAMID gave them, in one or two sentences.",
+      "name": "Alum Name",
+      "detail": "CC '23 · Now at Company",
+      "photo": ""
+    },
+    {
+      "quote": "Placeholder: an alum describes what TAMID gave them, in one or two sentences.",
+      "name": "Alum Name",
+      "detail": "CC '24 · Now at Company",
+      "photo": ""
+    },
+    {
+      "quote": "Placeholder: an alum describes what TAMID gave them, in one or two sentences.",
+      "name": "Alum Name",
+      "detail": "CC '25 · Now at Company",
+      "photo": ""
+    }
+  ],
+  "members": [
+    {
+      "quote": "Placeholder: a current member on their first semester, a project, or the people.",
+      "name": "Member Name",
+      "detail": "Consulting · SEAS '28",
+      "photo": ""
+    },
+    {
+      "quote": "Placeholder: a current member on their first semester, a project, or the people.",
+      "name": "Member Name",
+      "detail": "Finance · SEAS '27",
+      "photo": ""
+    },
+    {
+      "quote": "Placeholder: a current member on their first semester, a project, or the people.",
+      "name": "Member Name",
+      "detail": "Consulting · SEAS '28",
+      "photo": ""
+    },
+    {
+      "quote": "Placeholder: a current member on their first semester, a project, or the people.",
+      "name": "Member Name",
+      "detail": "Finance · SEAS '27",
+      "photo": ""
+    }
+  ]
+}

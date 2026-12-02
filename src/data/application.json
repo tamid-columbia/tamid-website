@@ -1,0 +1,47 @@
+{
+  "intro": "The application takes about 20 minutes. You can apply to one track or tell us you're open to both.",
+  "schools": [
+    "Columbia College",
+    "SEAS",
+    "Barnard",
+    "General Studies"
+  ],
+  "years": [
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+  ],
+  "tracks": [
+    "Consulting",
+    "Finance",
+    "Open to either"
+  ],
+  "questions": [
+    {
+      "id": "why",
+      "label": "Why do you want to join TAMID?",
+      "hint": "150 words max.",
+      "maxWords": 150
+    },
+    {
+      "id": "experience",
+      "label": "Tell us about a project, job, or team you're proud of and what you did.",
+      "hint": "150 words max. School, work, or anything else counts.",
+      "maxWords": 150
+    },
+    {
+      "id": "startup",
+      "label": "Pick a company or startup you find interesting. What would you advise it to do next?",
+      "hint": "200 words max. There is no right answer; we want to see how you think.",
+      "maxWords": 200
+    }
+  ],
+  "heardFrom": [
+    "Activities fair",
+    "Instagram",
+    "A friend or member",
+    "Info session",
+    "Other"
+  ]
+}

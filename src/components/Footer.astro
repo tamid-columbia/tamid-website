@@ -1,0 +1,47 @@
+---
+import settings from '../data/settings.json';
+const { contact } = settings;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap row">
+    <div class="brand">
+      <span class="brand-mark">TAMID</span>
+      <span class="brand-sub">at Columbia</span>
+    </div>
+    <ul class="links">
+      <li><a href="/apply/">Apply</a></li>
+      <li><a href={contact.instagram} target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="/contact/">Contact</a></li>
+    </ul>
+  </div>
+  <div class="wrap fine">
+    <p>© {year} TAMID Group at Columbia University</p>
+    <p>A chapter of <a href="https://tamidgroup.org" target="_blank" rel="noopener">TAMID Group</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--navy); color: var(--on-navy); padding-block: 3rem 2rem; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+  .brand { display: flex; align-items: baseline; gap: 0.65rem; }
+  .brand-mark { font-weight: 500; font-size: 1.2rem; letter-spacing: 0.14em; }
+  .brand-sub { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; color: var(--sky); }
+  .links { list-style: none; display: flex; flex-wrap: wrap; gap: 1.75rem; margin: 0; padding: 0; }
+  .links a { color: var(--on-navy-muted); text-decoration: none; font-weight: 500; }
+  .links a:hover { color: var(--on-navy); }
+  .fine {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--navy-2);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.92rem;
+    color: var(--on-navy-muted);
+  }
+  .fine a { color: var(--on-navy-muted); }
+  .fine a:hover { color: var(--on-navy); }
+</style>

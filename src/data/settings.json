@@ -1,0 +1,43 @@
+{
+  "chapterName": "TAMID at Columbia",
+  "tagline": "TAMID at Columbia develops the professional skills of undergraduates through hands-on work in consulting, investing and entrepreneurship.",
+  "heroImage": "/images/hero-columbia.jpg",
+  "summary": "TAMID at Columbia develops the professional skills of undergraduates through hands-on work with Israeli companies, in consulting, investing and entrepreneurship.",
+  "recruitment": {
+    "open": true,
+    "season": "Spring 2027",
+    "applicationDeadline": "Date TBD",
+    "interestFormUrl": "https://forms.gle/REPLACE-ME-INTEREST",
+    "applicationDeadlineISO": "",
+    "applicationEndpoint": "https://script.google.com/macros/s/REPLACE-ME/exec"
+  },
+  "stats": [
+    {
+      "value": "64",
+      "label": "active members this year"
+    },
+    {
+      "value": "2008",
+      "label": "year TAMID was founded, at the University of Michigan"
+    },
+    {
+      "value": "17",
+      "label": "firms that have sent us speakers"
+    },
+    {
+      "value": "4",
+      "label": "ways to get involved"
+    }
+  ],
+  "contact": {
+    "email": "CHAPTER-EMAIL@REPLACE.ME",
+    "instagram": "https://www.instagram.com/REPLACE-ME",
+    "linkedin": "https://www.linkedin.com/company/REPLACE-ME",
+    "contactFormEndpoint": "https://formspree.io/f/REPLACE-ME"
+  },
+  "heroWords": [
+    "consult.",
+    "invest.",
+    "lead."
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "speakerNote": "We've hosted speakers from 17 firms, including Blackstone, J.P. Morgan, McKinsey & Company and Google.",
+  "tracks": [
+    {
+      "id": "consulting",
+      "name": "Consulting",
+      "summary": "Pro-bono consulting projects for Israeli startups, run by student project managers with real client deliverables.",
+      "education": [
+        {
+          "week": "Week 1",
+          "topic": "How consulting projects work"
+        },
+        {
+          "week": "Week 2",
+          "topic": "Market sizing and research"
+        },
+        {
+          "week": "Week 3",
+          "topic": "Competitive analysis"
+        },
+        {
+          "week": "Week 4",
+          "topic": "Building a recommendation"
+        },
+        {
+          "week": "Week 5",
+          "topic": "Client-ready slides and presenting"
+        }
+      ],
+      "deliverables": [
+        "Market entry analysis",
+        "Go-to-market strategy",
+        "Final presentation to the client's leadership"
+      ],
+      "projects": [
+        {
+          "client": "Client name",
+          "description": "Placeholder: one sentence on what the team delivered.",
+          "logo": ""
+        },
+        {
+          "client": "Client name",
+          "description": "Placeholder: one sentence on what the team delivered.",
+          "logo": ""
+        },
+        {
+          "client": "Client name",
+          "description": "Placeholder: one sentence on what the team delivered.",
+          "logo": ""
+        }
+      ],
+      "photo": ""
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "summary": "Equity research and stock pitches on Israeli and Israel-related public companies through TAMID's investment fund.",
+      "education": [
+        {
+          "week": "Week 1",
+          "topic": "Accounting and the three statements"
+        },
+        {
+          "week": "Week 2",
+          "topic": "Valuation basics"
+        },
+        {
+          "week": "Week 3",
+          "topic": "Building a financial model"
+        },
+        {
+          "week": "Week 4",
+          "topic": "Writing an investment thesis"
+        },
+        {
+          "week": "Week 5",
+          "topic": "Pitching a stock"
+        }
+      ],
+      "deliverables": [
+        "Company valuation model",
+        "Written investment thesis",
+        "Stock pitch to the chapter"
+      ],
+      "projects": [
+        {
+          "client": "Project or competition name",
+          "description": "Placeholder: one sentence on the pitch or result.",
+          "logo": ""
+        },
+        {
+          "client": "Project or competition name",
+          "description": "Placeholder: one sentence on the pitch or result.",
+          "logo": ""
+        }
+      ],
+      "photo": ""
+    }
+  ],
+  "intro": "Every member starts in the education program, then moves into hands-on project work with Israeli companies.",
+  "education": {
+    "name": "Education",
+    "summary": "A new-member curriculum covering consulting, finance and the Israeli innovation ecosystem, preparing members for client work."
+  },
+  "fellowship": {
+    "name": "Fellowship",
+    "summary": "TAMID's national summer fellowship places members in internships with companies in Israel."
+  },
+  "speakers": [
+    "Blackstone",
+    "J.P. Morgan",
+    "Palantir Technologies",
+    "McKinsey & Company",
+    "RBC Capital Markets",
+    "Neuberger Berman",
+    "Lazard",
+    "Insight Partners",
+    "Crestline Investors",
+    "Bank of China",
+    "Jefferies",
+    "Capstone Investment Advisors",
+    "Google",
+    "Citi",
+    "Amazon",
+    "AllianceBernstein",
+    "Ardian"
+  ]
+}

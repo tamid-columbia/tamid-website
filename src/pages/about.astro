@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroRings from '../components/HeroRings.astro';
+import TestimonialCarousel from '../components/TestimonialCarousel.astro';
+import about from '../data/about.json';
+import programs from '../data/programs.json';
+import events from '../data/events.json';
+import testimonials from '../data/testimonials.json';
+
+const projects = programs.tracks.flatMap((t) => t.projects.map((p) => ({ ...p, track: t.name })));
+---
+<Base title="About" description="What TAMID Group is and how the Columbia chapter works.">
+  <section class="page-title">
+    <HeroRings small />
+    <div class="wrap stack" style="position:relative">
+      <p class="eyebrow">About TAMID</p>
+      <h1>A national network of student professionals</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack copy">
+        {about.national.map((p) => <p class="lede">{p}</p>)}
+      </div>
+      <dl class="facts">
+        {about.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Membership</p>
+        <h2>How membership works</h2>
+        <p class="lede">{about.membership}</p>
+      </div>
+      <ol class="flow">
+        <li><span>01</span>Recruitment</li>
+        <li><span>02</span>New Member Education</li>
+        <li><span>03</span>Consulting or finance track</li>
+        <li><span>04</span>Executive board and the Fellowship</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Our work</p>
+        <h2>Projects we've delivered</h2>
+      </div>
+      <div class="grid">
+        {projects.map((p) => (
+          <article class="card project">
+            <span class="tag">{p.track}</span>
+            <h3>{p.client}</h3>
+            <p class="muted">{p.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="wrap">
+      <TestimonialCarousel id="about-members" label="Members" heading="In their words" items={testimonials.members} />
+    </div>
+  </section>
+
+  <section class="section" id="events">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Events</p>
+        <h2>This semester</h2>
+      </div>
+      <ul class="events">
+        {events.events.map((e) => (
+          <li>
+            <span class="when">{e.date}</span>
+            <div><h3>{e.title}</h3><p class="muted">{e.description}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 3.5rem; align-items: start; }
+  .copy { gap: 1.5rem; }
+  .facts { margin: 0; border-top: 1px solid var(--line); }
+  .facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 500; text-align: right; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; counter-reset: s; }
+  .flow li { background: var(--card); border: 1px solid var(--line-mist); border-radius: var(--radius); padding: 1.25rem 1.4rem; display: flex; flex-direction: column; gap: 0.35rem; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; }
+  .flow span { font-style: italic; font-size: 1rem; color: var(--navy-ink); }
+  .project { display: flex; flex-direction: column; gap: 0.6rem; }
+  .tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--navy-ink); }
+  .events { list-style: none; margin: 0; padding: 0; }
+  .events li { display: grid; grid-template-columns: 10rem 1fr; gap: 1.5rem; padding-block: 1.35rem; border-top: 1px solid var(--line); }
+  .events li:last-child { border-bottom: 1px solid var(--line); }
+  .events li > div { min-width: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+  .events h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; }
+  .when { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--navy-ink); padding-top: 0.4rem; }
+  @media (max-width: 560px) { .events li { grid-template-columns: 1fr; gap: 0.3rem; } }
+</style>

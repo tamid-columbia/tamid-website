@@ -1,0 +1,723 @@
+{
+  "note": "track: 'consulting', 'finance', or '' (not sorted yet). Board members also appear in the roster.",
+  "board": [
+    {
+      "name": "Benjamin Masia",
+      "role": "Co-President",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Phoebe Paredez",
+      "role": "Co-President",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Asher Cohen",
+      "role": "VP Finance Education",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Tamar Mankowitz",
+      "role": "VP Consulting Education",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Raphaël Le Bougeant",
+      "role": "VP Finance",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Joelle Abaew",
+      "role": "VP Consulting",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Emma Dayan",
+      "role": "VP Operations",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Callum Rodin",
+      "role": "VP Programming",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Matthew Pollak",
+      "role": "VP Marketing",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Liam Mitchell",
+      "role": "VP Recruitment",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Josh Rutman",
+      "role": "VP Membership",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Raymond Ashkenazie",
+      "role": "VP Fundraising",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Scarlett Cohen",
+      "role": "VP Fundraising",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Omer Borochovitz",
+      "role": "Project Manager",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "email": "",
+      "linkedin": "",
+      "funFact": ""
+    }
+  ],
+  "roster": [
+    {
+      "name": "Joelle Abaew",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "David Alfaks",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Gabrielle Amar",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Raymond Ashkenazie",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Will Barney",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Joel Benjamin",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Sam Beyda",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Alex Blumenreich",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Omer Borochovitz",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Joseph Burstyn",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Gavin Cazes",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Daniel Chachamovitz",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Nadav Chelst",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Asher Cohen",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Scarlett Cohen",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Danielle Davis",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Emma Dayan",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Morgan Dwyer",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Yoon Eain",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Izzy Esses",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Mai First",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Isabelle Fonck",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Charles Fridman",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Mia Friedman",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Lyla Geller",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Isaac Gershberg",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Violet Goldman",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Nitai Gorlin",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Sophie Green",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Lani Hafner",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Adin Halbfinger",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "William Hammond",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Sophie Hecht",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Rae Herschmann",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Eden Ichak",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Yunfan Jiang",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Zach Kochin",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Mila Lasry",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Raphaël Le Bougeant",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Sarah-Kate Leibowitz",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Iris Li",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "David Liokumowitsch",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Veronika Logovinsky",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Tamar Mankowitz",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Benjamin Masia",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Liam Mitchell",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Noah Orlowsky",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Naor Oshaya",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Elior Paley",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Phoebe Paredez",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Matthew Pollak",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Nora Rayman",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Callum Rodin",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Tamar Ruderman",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Josh Rutman",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Logan Sands",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Gemma Schaeffer",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Shaina Semer",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Greg Shafir",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Jordana Shmidman",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Milo Smulansky",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Julia Srour",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Arye Unger",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    },
+    {
+      "name": "Daniel Wernikoff",
+      "track": "",
+      "school": "",
+      "year": "",
+      "photo": "",
+      "linkedin": "",
+      "funFact": ""
+    }
+  ]
+}

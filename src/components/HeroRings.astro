@@ -1,0 +1,15 @@
+---
+// The concentric arcs from the president's draft, drawn behind navy bands.
+interface Props { small?: boolean }
+const { small = false } = Astro.props;
+---
+<svg class:list={['rings', { small }]} viewBox="0 0 900 900" aria-hidden="true">
+  <circle cx="620" cy="450" r="430" fill="none" stroke="#1c2d52" stroke-width="110" />
+  <circle cx="660" cy="430" r="300" fill="none" stroke="#21345c" stroke-width="2" />
+</svg>
+
+<style>
+  .rings { position: absolute; right: -14rem; top: 50%; transform: translateY(-50%); width: 62rem; max-width: none; height: auto; pointer-events: none; }
+  .rings.small { width: 40rem; right: -12rem; }
+  @media (max-width: 760px) { .rings { right: -24rem; opacity: 0.7; } }
+</style>
